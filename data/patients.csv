@@ -1,0 +1,9 @@
+patient_id,site_id,age,sex,consent,arm
+P001,S01,64,F,yes,treatment
+P002,S01,52,M,yes,treatment
+P003,S02,41,F,yes,placebo
+P004,S02,77,M,yes,treatment
+P005,S03,58,F,no,placebo
+P006,S01,33,M,yes,placebo
+P007,S03,69,F,yes,treatment
+P008,S02,45,M,yes,treatment

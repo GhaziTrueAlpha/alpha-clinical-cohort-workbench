@@ -1,0 +1,9 @@
+patient_id,prior_therapy,pregnant,excluded_med
+P001,no,no,no
+P002,no,no,no
+P003,no,no,yes
+P004,no,no,no
+P005,no,no,no
+P006,no,no,no
+P007,yes,no,no
+P008,no,no,no

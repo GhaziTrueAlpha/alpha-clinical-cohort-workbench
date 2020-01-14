@@ -1,0 +1,9 @@
+patient_id,visit,alt,alt_uln,creat
+P001,baseline,34,40,0.9
+P002,baseline,62,40,1.1
+P003,baseline,22,35,0.8
+P004,baseline,30,40,1.0
+P005,baseline,28,40,0.9
+P006,baseline,75,45,1.2
+P007,baseline,36,40,1.3
+P008,baseline,36,40,1.0

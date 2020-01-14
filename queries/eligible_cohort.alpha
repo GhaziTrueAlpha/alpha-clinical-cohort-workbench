@@ -1,0 +1,15 @@
+-- Adults with baseline liver and kidney labs within protocol limits
+RANGE patients P
+RANGE labs L
+RANGE screen_flags F
+GET W (P.patient_id, P.site_id, P.arm, L.alt, L.creat):
+    P.patient_id = L.patient_id
+    AND P.patient_id = F.patient_id
+    AND L.visit = "baseline"
+    AND P.consent = "yes"
+    AND P.age >= 18 AND P.age <= 75
+    AND F.prior_therapy = "no"
+    AND F.pregnant = "no"
+    AND F.excluded_med = "no"
+    AND L.creat <= 1.5
+    AND L.alt <= L.alt_uln
