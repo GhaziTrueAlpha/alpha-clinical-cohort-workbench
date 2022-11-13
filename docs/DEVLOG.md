@@ -3,3 +3,6 @@
 ## v0.2.0 — 2020-01-21
 - expand Add Alpha tokenizer and RANGE/GET header scanner implementation notes in DEVLOG
 
+## v0.4.0 — 2022-11-13
+- capture Add recursive-descent qualification parser with boolean precedence implementation notes in DEVLOG
+

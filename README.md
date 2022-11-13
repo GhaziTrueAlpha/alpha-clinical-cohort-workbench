@@ -4,11 +4,13 @@
 
 **Stack:** Alpha (Codd's relational language)
 
-**Status:** v0.2.0 development checkpoint (2020-01-21)
+**Status:** v0.4.0 development checkpoint (2022-11-13)
 
 ## Recent checkpoints
 - v0.1.0 (2020-01-14): Add clinical trial CSVs and first Alpha cohort eligibility query
 - v0.2.0 (2020-01-21): expand Add Alpha tokenizer and RANGE/GET header scanner implementation notes in DEVLOG
+- v0.3.0 (2022-11-11): Add Alpha tokenizer and RANGE/GET header scanner
+- v0.4.0 (2022-11-13): capture Add recursive-descent qualification parser with boolean precedence implementation notes in DEVLOG
 
 ## Next milestone
-- v0.3.0: Add Alpha tokenizer and RANGE/GET header scanner
+- v0.6.0: Add recursive-descent qualification parser with boolean precedence
