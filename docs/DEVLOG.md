@@ -6,3 +6,6 @@
 ## v0.4.0 — 2022-11-13
 - capture Add recursive-descent qualification parser with boolean precedence implementation notes in DEVLOG
 
+## v0.5.0 — 2022-11-17
+- tighten Add recursive-descent qualification parser with boolean precedence implementation notes in DEVLOG
+
