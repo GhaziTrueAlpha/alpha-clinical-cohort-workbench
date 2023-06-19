@@ -9,3 +9,6 @@
 ## v0.5.0 — 2022-11-17
 - tighten Add recursive-descent qualification parser with boolean precedence implementation notes in DEVLOG
 
+## v0.8.0 — 2023-06-19
+- review Add cohort CLI that renders Alpha query results as CSV implementation notes in DEVLOG
+
