@@ -1,0 +1,6 @@
+patient_id,term,grade,serious,reported_day
+P002,ALT elevation,3,yes,12
+P003,nausea,1,no,5
+P006,ALT elevation,3,no,9
+P007,headache,2,no,15
+P008,injection site reaction,1,no,2

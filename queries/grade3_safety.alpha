@@ -1,0 +1,8 @@
+-- Grade 3 or higher adverse events with site context
+RANGE adverse_events A
+RANGE patients P
+RANGE sites S
+GET W (A.patient_id, A.term, A.grade, S.name, S.active):
+    A.patient_id = P.patient_id
+    AND P.site_id = S.site_id
+    AND A.grade >= 3

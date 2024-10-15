@@ -1,0 +1,7 @@
+-- Consented patients enrolled at active sites
+RANGE patients P
+RANGE sites S
+GET W (P.patient_id, S.name, P.arm):
+    P.site_id = S.site_id
+    AND S.active = "yes"
+    AND P.consent = "yes"
