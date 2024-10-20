@@ -15,3 +15,6 @@
 ## v0.10.0 — 2024-09-24
 - document Add safety and site tables with grade-3 adverse event and active-site queries implementation...
 
+## v0.12.0 — 2024-10-20
+- review Add JSON output, stdin queries and clean CLI error handling implementation notes in DEVLOG
+
