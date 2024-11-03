@@ -18,3 +18,6 @@
 ## v0.12.0 — 2024-10-20
 - review Add JSON output, stdin queries and clean CLI error handling implementation notes in DEVLOG
 
+## v0.13.0 — 2024-11-03
+- document Add JSON output, stdin queries and clean CLI error handling implementation notes in DEVLOG
+
