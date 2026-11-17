@@ -1,4 +1,7 @@
+import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -74,6 +77,46 @@ class AlphaEngineTests(unittest.TestCase):
         self.assertEqual([row[2] for row in safety], [3, 3])
         _, audit = run_query((ROOT / "queries" / "active_site_audit.alpha").read_text(encoding="utf-8"), tables)
         self.assertEqual([row[0] for row in audit], ["P001", "P002", "P003", "P004", "P006", "P008"])
+
+class CohortCliTests(unittest.TestCase):
+    def run_cli(self, *args, input_text=None):
+        return subprocess.run(
+            [sys.executable, str(ROOT / "cohort.py"), *args],
+            cwd=ROOT,
+            input=input_text,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+
+    def test_csv_default_output(self):
+        result = self.run_cli("--data", "data", "--query", "queries/eligible_cohort.alpha")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        lines = result.stdout.strip().splitlines()
+        self.assertEqual(lines[0], "p.patient_id,p.site_id,p.arm,l.alt,l.creat")
+        self.assertEqual(len(lines), 3)
+        self.assertIn("P001", lines[1])
+        self.assertIn("P008", lines[2])
+
+    def test_json_from_stdin(self):
+        query = (ROOT / "queries" / "eligible_cohort.alpha").read_text(encoding="utf-8")
+        result = self.run_cli("--data", "data", "--query", "-", "--format", "json", input_text=query)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertEqual([row["p.patient_id"] for row in payload], ["P001", "P008"])
+
+    def test_output_file_and_bad_query_exit_codes(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir) / "cohort.csv"
+            result = self.run_cli("--data", "data", "--query", "queries/eligible_cohort.alpha", "--output", str(output))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("wrote 2 row(s)", result.stderr)
+            self.assertEqual(output.read_text(encoding="utf-8").strip().splitlines()[0], "p.patient_id,p.site_id,p.arm,l.alt,l.creat")
+        bad = self.run_cli("--data", "data", "--query", "-", input_text="RANGE items I\nGET W (I.x): I.x =")
+        self.assertEqual(bad.returncode, 2)
+        self.assertIn("error:", bad.stderr)
+        missing = self.run_cli("--data", "data", "--query", "queries/not_here.alpha")
+        self.assertEqual(missing.returncode, 2)
 
 if __name__ == "__main__":
     unittest.main()

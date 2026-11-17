@@ -24,6 +24,7 @@ def main(argv=None):
     parser.add_argument("--data", default="data", help="directory containing CSV tables")
     parser.add_argument("--query", required=True, help="Alpha query file, or - to read stdin")
     parser.add_argument("--format", choices=("csv", "json"), default="csv")
+    parser.add_argument("--output", help="write results to this file instead of stdout")
     args = parser.parse_args(argv)
     try:
         tables = load_tables(args.data)
@@ -32,10 +33,26 @@ def main(argv=None):
     except (AlphaError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    if args.format == "json":
-        render_json(columns, rows, sys.stdout)
-    else:
-        render_csv(columns, rows, sys.stdout)
+    if args.output:
+        try:
+            with Path(args.output).open("w", encoding="utf-8", newline="") as handle:
+                if args.format == "json":
+                    render_json(columns, rows, handle)
+                else:
+                    render_csv(columns, rows, handle)
+        except OSError as exc:
+            print(f"error: cannot write {args.output}: {exc}", file=sys.stderr)
+            return 2
+        print(f"wrote {len(rows)} row(s) to {args.output}", file=sys.stderr)
+        return 0
+    try:
+        if args.format == "json":
+            render_json(columns, rows, sys.stdout)
+        else:
+            render_csv(columns, rows, sys.stdout)
+        sys.stdout.flush()
+    except BrokenPipeError:
+        return 0
     return 0
 
 if __name__ == "__main__":
