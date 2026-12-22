@@ -9,7 +9,7 @@ TOKEN_RE = re.compile(r"""
     \s*(?:
         (?P<number>\d+(?:\.\d+)?)
       | (?P<string>"[^"]*"|'[^']*')
-      | (?P<op><=|>=|<>|!=|=|<|>)
+      | (?P<op><=|>=|<>|!=|=|<|>|\+|-)
       | (?P<punct>[(),.:])
       | (?P<ident>[A-Za-z_][A-Za-z0-9_]*)
     )
@@ -127,6 +127,10 @@ class _Parser:
 
     def parse_operand(self):
         kind, value, offset = self.peek()
+        if kind == "op" and value in ("+", "-"):
+            self.take()
+            number = self.expect("number")
+            return ("lit", -number[1] if value == "-" else number[1])
         if kind == "number" or kind == "string":
             self.take()
             return ("lit", value)

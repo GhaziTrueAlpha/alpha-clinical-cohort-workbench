@@ -51,6 +51,12 @@ class AlphaEngineTests(unittest.TestCase):
         _, rows = run_query("RANGE items I\nGET W (I.id): I.score <= I.cap", self.tables)
         self.assertEqual(rows, [("a",), ("b",), ("d",)])
 
+    def test_signed_numeric_literals(self):
+        _, rows = run_query("RANGE items I\nGET W (I.id): I.score >= -5 AND I.score <= +3", self.tables)
+        self.assertEqual(rows, [("a",), ("d",)])
+        with self.assertRaises(AlphaError):
+            run_query("RANGE items I\nGET W (I.id): I.score >= -I.cap", self.tables)
+
     def test_validation_errors_are_explicit(self):
         with self.assertRaisesRegex(AlphaError, "Unknown relation"):
             run_query("RANGE nope N\nGET W (N.x): N.x = 1", self.tables)
